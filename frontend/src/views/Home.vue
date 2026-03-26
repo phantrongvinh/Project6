@@ -73,7 +73,7 @@
 </template>
 <script setup>
 import axios from 'axios'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 
 var url = `https://project6-124e1-default-rtdb.asia-southeast1.firebasedatabase.app/`
 
@@ -87,6 +87,9 @@ var form = ref({
 })
 
 const handleSubmitForm = () => {}
+watch(newVal, (students) => {
+  fetchData()
+})
 
 const fetchData = onMounted(async () => {
   await axios
